@@ -1,0 +1,46 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Build
+dist/
+build/
+out/
+.next/
+/apps/web/.next
+
+# Env — NUNCA commitear .env con valores reales
+.env
+.env.local
+.env.*.local
+.env.docker
+# .env.example y .env.docker.example SÍ se commitean
+
+# Logs
+*.log
+logs/
+
+# Test y cobertura
+coverage/
+.nyc_output/
+/playwright-report/
+/test-results/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# Prisma
+/packages/db/prisma/migrations/dev.db
+
+# Docker local
+.env.docker
+
+# Claude Code (local, no commitear)
+.claude/

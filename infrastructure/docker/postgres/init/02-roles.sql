@@ -1,0 +1,24 @@
+-- Modelo de roles de la aplicación.
+-- En Cloudways managed este rol se crea vía panel de control.
+-- Este archivo documenta el modelo y sirve como referencia para SP30 (setup Cloudways).
+--
+-- En local, embajadores_user ya es el POSTGRES_USER (superusuario del contenedor),
+-- por lo que este bloque es informativo. En producción se ejecuta manualmente con
+-- un usuario superusuario antes del primer deploy.
+
+-- DO $$
+-- BEGIN
+--   IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'embajadores_app') THEN
+--     CREATE ROLE embajadores_app WITH LOGIN PASSWORD 'cambiar_en_produccion';
+--   END IF;
+-- END
+-- $$;
+--
+-- GRANT CONNECT ON DATABASE embajadores_db TO embajadores_app;
+-- GRANT USAGE ON SCHEMA public TO embajadores_app;
+-- GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO embajadores_app;
+-- GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO embajadores_app;
+-- ALTER DEFAULT PRIVILEGES IN SCHEMA public
+--   GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO embajadores_app;
+-- ALTER DEFAULT PRIVILEGES IN SCHEMA public
+--   GRANT USAGE, SELECT ON SEQUENCES TO embajadores_app;
